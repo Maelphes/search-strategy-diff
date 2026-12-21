@@ -8,17 +8,6 @@ A small, static web tool for information specialists: paste two versions of a bi
 * Everything runs locally in the browser. Nothing is uploaded; the only thing saved in the browser is your light/dark theme choice (localStorage).
 * It is a **comparison** tool, not a validator: search syntax is never interpreted, corrected or rewritten.
 
-## Run it
-
-Open `index.html` in a modern browser (double-click it). No server is needed.
-
-## Deploy on GitHub Pages
-
-1. Create a repository and push these files (`index.html`, `style.css`, `script.js`, `README.md`, `THIRD_PARTY_NOTICES.md`, `logo/`, `examples/`, `tests/`) to the `main` branch.
-2. In the repository go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-4. After a minute the site is live at `https://<user>.github.io/<repository>/`.
-
 ## Features
 
 * **Two modes**
