@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Search Strategy Diff</title>
+  <meta name="description" content="Compare two versions of a bibliographic database search strategy and see every change. Runs entirely in your browser.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' role='img' aria-label='Search Strategy Diff'%3E%3Crect x='2' y='2' width='60' height='60' rx='11' fill='%23fff' stroke='%23000' stroke-width='4'/%3E%3Cg transform='translate%280 -2%29' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='4'%3E%3Cpath d='M12 16H52' stroke='%23000'/%3E%3Cpath d='M12 28h10M17 23v10' stroke='%23000'/%3E%3Cpath d='M30 28H52' stroke='%23000'/%3E%3Cpath d='M12 40h10' stroke='%23000'/%3E%3Cpath d='M30 40H52' stroke='%23000'/%3E%3Cpath d='M12 52H52' stroke='%23000'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>try { var t = localStorage.getItem('search-strategy-diff-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" class="logo logo-light"><rect x="2" y="2" width="60" height="60" rx="11" fill="#fff" stroke="#000" stroke-width="4"/><g transform="translate(0 -2)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M12 16H52" stroke="#000"/><path d="M12 28h10M17 23v10" stroke="#000"/><path d="M30 28H52" stroke="#000"/><path d="M12 40h10" stroke="#000"/><path d="M30 40H52" stroke="#000"/><path d="M12 52H52" stroke="#000"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" class="logo logo-dark"><rect x="1" y="1" width="62" height="62" rx="12" fill="#000"/><g transform="translate(0 -2)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M12 16H52" stroke="#fff"/><path d="M12 28h10M17 23v10" stroke="#fff"/><path d="M30 28H52" stroke="#fff"/><path d="M12 40h10" stroke="#fff"/><path d="M30 40H52" stroke="#fff"/><path d="M12 52H52" stroke="#fff"/></g></svg><span>Search Strategy Diff</span></h1>
+    <button id="themeBtn" type="button" class="icon"></button>
+  </div>
+  <p class="sub lead-line">Compare two versions of a database search strategy</p>
+  <p class="sub">Paste or load an original and a revised search strategy and see exactly what changed: added or deleted lines, and changed terms, operators and field tags within a line. Everything runs in your browser; your text is never uploaded.</p>
+
+  <noscript><p class="message message-error">This tool needs JavaScript to run. Nothing is sent to a server; the comparison happens in your browser.</p></noscript>
+
+  <section aria-labelledby="inputs-heading">
+    <h2 id="inputs-heading" class="visually-hidden">Search strategies</h2>
+
+    <div class="example-bar">
+      <label for="example-select">Try an example</label>
+      <select id="example-select">
+        <option value="">Choose an example&hellip;</option>
+      </select>
+      <button type="button" id="load-example" class="btn">Load and compare</button>
+    </div>
+
+    <div class="inputs">
+      <div class="panel">
+        <div class="panel-head">
+          <label for="original-input" class="panel-title">Original search strategy</label>
+          <span class="count" id="original-count" aria-live="polite">0 lines</span>
+        </div>
+        <textarea id="original-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste the original strategy here, one search line per row&hellip;"></textarea>
+        <div class="actions">
+          <input type="file" id="original-file" class="visually-hidden" accept=".txt,.text,text/plain">
+          <label for="original-file" class="btn">Load TXT file&hellip;</label>
+          <span class="file-note" id="original-file-note"></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <label for="revised-input" class="panel-title">Revised search strategy</label>
+          <span class="count" id="revised-count" aria-live="polite">0 lines</span>
+        </div>
+        <textarea id="revised-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste the revised strategy here, one search line per row&hellip;"></textarea>
+        <div class="actions">
+          <input type="file" id="revised-file" class="visually-hidden" accept=".txt,.text,text/plain">
+          <label for="revised-file" class="btn">Load TXT file&hellip;</label>
+          <span class="file-note" id="revised-file-note"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="settings-heading" class="settings">
+    <h2 id="settings-heading">Comparison settings</h2>
+    <div class="settings-grid">
+      <fieldset>
+        <legend>Comparison mode</legend>
+        <label class="choice"><input type="radio" name="mode" value="word" checked>
+          <span><strong>Word-level</strong> &ndash; also marks the changed terms, operators and field tags inside modified lines</span></label>
+        <label class="choice"><input type="radio" name="mode" value="line">
+          <span><strong>Line-by-line</strong> &ndash; whole lines are either unchanged, added or deleted</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ignore formatting differences</legend>
+        <label class="choice"><input type="checkbox" id="opt-trim"><span>Leading and trailing spaces/tabs</span></label>
+        <label class="choice"><input type="checkbox" id="opt-collapse"><span>Repeated spaces inside a line (a tab counts as a space)</span></label>
+        <label class="choice"><input type="checkbox" id="opt-endings"><span>Windows vs Unix line endings</span></label>
+        <label class="choice"><input type="checkbox" id="opt-blank"><span>Blank lines</span></label>
+        <label class="choice"><input type="checkbox" id="opt-labels"><span>Leading line numbers (e.g. <code>5</code>, <code>5.</code>, <code>#5</code>)</span></label>
+        <p class="hint">Boolean operators, punctuation, parentheses, quotation marks, truncation symbols and field tags are always compared exactly. Comparison is case-sensitive.</p>
+      </fieldset>
+    </div>
+
+    <fieldset class="wide">
+      <legend>Optional checks</legend>
+      <label class="choice"><input type="checkbox" id="opt-parens"><span><strong>Check for unmatched parentheses</strong> &ndash; underlines orphan <code>(</code> and <code>)</code> and unbalanced quotation marks, and lists them. Text inside "quotation marks" is skipped. Nothing is changed or corrected.</span></label>
+      <div class="sub-choices" role="radiogroup" aria-label="Parenthesis check scope">
+        <label class="choice"><input type="radio" name="paren-scope" value="line" checked><span>Check each line on its own (numbered strategies: Ovid, PubMed, Web of Science)</span></label>
+        <label class="choice"><input type="radio" name="paren-scope" value="strategy"><span>Check the whole strategy (parentheses may span several lines)</span></label>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" id="compare-btn" class="btn btn-primary">Compare strategies</button>
+      <button type="button" id="reset-btn" class="btn" title="Clear both strategies, the results and the settings">Reset</button>
+    </div>
+  </section>
+
+  <div id="message" class="message" role="alert" hidden></div>
+
+  <section id="results" aria-labelledby="results-heading" hidden>
+    <h2 id="results-heading">Results</h2>
+    <div id="result-notices" role="status"></div>
+    <div id="paren-report" class="paren-report" hidden></div>
+
+    <h3 class="visually-hidden">Summary statistics</h3>
+    <dl id="stats" class="stats"></dl>
+
+    <div class="toolbar">
+      <div class="legend" aria-label="Legend">
+        <span class="legend-item"><span class="swatch swatch-add" aria-hidden="true">+</span> Added</span>
+        <span class="legend-item"><span class="swatch swatch-del" aria-hidden="true">&minus;</span> Deleted</span>
+        <span class="legend-item"><span class="swatch swatch-eq" aria-hidden="true"></span> Unchanged</span>
+      </div>
+      <label class="choice choice-inline"><input type="checkbox" id="hide-unchanged"><span>Hide unchanged lines</span></label>
+    </div>
+
+    <div id="diff-output" class="diff-output"></div>
+
+    <h3>Export</h3>
+    <div class="actions">
+      <button type="button" id="copy-btn" class="btn" disabled>Copy results</button>
+      <button type="button" id="download-txt" class="btn" disabled>Download TXT</button>
+      <button type="button" id="download-html" class="btn" disabled>Download HTML report</button>
+    </div>
+    <p id="export-status" class="hint" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <p>No server of its own and no analytics: the strategies you enter never leave your browser. Only your light/dark theme choice is saved in this browser. If the page is hosted on GitHub Pages, GitHub may log visits.</p>
+  <p>This is a comparison tool, not a search validator: syntax is shown exactly as entered and is never interpreted or corrected. A line that has moved is shown as a deletion and an addition.</p>
+  <p>Theme icons: Feather (MIT licence; see THIRD_PARTY_NOTICES.md).</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

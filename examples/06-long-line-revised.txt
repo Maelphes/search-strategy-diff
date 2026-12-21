@@ -1,0 +1,8 @@
+1 exp Diabetes Mellitus, Type 2/
+2 (type 2 diabet* or type II diabet* or T2DM or NIDDM or non-insulin dependent diabet* or adult onset diabet* or maturity onset diabet*).ti,ab.
+3 1 or 2
+4 exp Exercise/ or exp Exercise Therapy/
+5 (exercis* or (physical* adj2 (activit* or fitness or training)) or (aerobic* adj2 (exercis* or training or activit*)) or (resistance adj2 train) or (strength* adj2 train*) or walking or jogging or running or cycling or swimming or yoga or "tai chi" or pilates or "high intensity interval training" or HIIT).ti,ab.
+6 4 or 5
+7 randomized controlled trial.pt. or (randomi?ed or placebo or trial or randomly).ti,ab.
+8 3 and 6 and 7
