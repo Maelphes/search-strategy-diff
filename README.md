@@ -66,6 +66,13 @@ Consequences worth knowing:
 
 Known limits: a moved line appears as a deletion plus an addition; inserting a line in a numbered strategy renumbers later lines and references (`#3 AND #4`) which then show as changes (the "ignore leading line numbers" option only helps with the label itself).
 
+## Security
+
+* No third-party scripts, libraries or fonts, and no network code at all: the page never sends anything anywhere.
+* A Content Security Policy (a `<meta>` tag in `index.html`) makes the browser enforce this: the page may load only its own `script.js` and `style.css`, may not connect to any server, and may not run any inline script except the small theme snippet, which is allowed by its hash. **If you edit that snippet, update the hash** in the policy (compute it with `openssl dgst -sha256 -binary | openssl base64` over the text between the script tags).
+* The text you enter is shown as plain text, never as HTML.
+* Protect your GitHub account with two-factor authentication if you host your own copy.
+
 ## Tests
 
 ```

@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- Content Security Policy: the page may load only its own script.js and style.css (plus the small theme snippet below, allowed by its hash), and may not connect to any server at all. This makes "your strategies never leave your browser" something the browser enforces. If you edit the theme snippet in this file, its hash in this policy must be updated: run  openssl dgst -sha256 -binary | openssl base64  over the text between the script tags. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nn+XD98WAszWK6gwYsDY8Sd4ImTG5PMC5iQSLML4VP8='; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+
   <!-- Tells the browser that the page supports both light and dark colours -->
   <meta name="color-scheme" content="light dark">
   <title>Search Strategy Diff</title>
